@@ -57,6 +57,51 @@
       transition: opacity 1s ease;
     }
 
+    /* Sağ Üst Müzik Kontrol Butonu */
+    .music-toggle-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 77, 109, 0.3);
+      border-radius: 50px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-pink);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 77, 109, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s ease;
+    }
+
+    .music-toggle-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .music-toggle-btn:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+      box-shadow: 0 6px 20px rgba(255, 77, 109, 0.28);
+    }
+
+    .music-icon {
+      font-size: 1.1rem;
+      animation: musicBeat 1s infinite alternate;
+    }
+
+    .music-toggle-btn.muted .music-icon {
+      animation: none;
+      opacity: 0.5;
+    }
+
     /* Ana Sahne Konteynerları */
     .scene {
       position: absolute;
@@ -641,6 +686,11 @@
       100% { transform: translateY(-12px) scale(1.2); }
     }
 
+    @keyframes musicBeat {
+      0% { transform: scale(0.92); }
+      100% { transform: scale(1.15); }
+    }
+
     @media (max-height: 680px) {
       .scene { padding: 10px; }
       .envelope-wrapper { height: 200px; }
@@ -650,6 +700,15 @@
   </style>
 </head>
 <body>
+
+  <!-- Arka Plan Müzik Çalar (Zarfa Tıklanınca Başlar) -->
+  <audio id="bg-music" src="1.mp3" preload="auto" loop></audio>
+
+  <!-- Sağ Üst Köşe Müzik Kontrol Butonu -->
+  <button class="music-toggle-btn" id="music-toggle" title="Müziği Kapat / Aç">
+    <span class="music-icon" id="music-icon">🔊</span>
+    <span id="music-label">Müzik Açık</span>
+  </button>
 
   <!-- Arka Plan Yüzen Kalpler ve Yıldızlar Canvası -->
   <canvas id="bg-particles"></canvas>
@@ -772,6 +831,50 @@
   ========================================= -->
   <script>
     /* ==============================================================
+       0. ARKA PLAN MÜZİK KONTROLÜ (1.mp3)
+    ============================================================== */
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggleBtn = document.getElementById('music-toggle');
+    const musicIcon = document.getElementById('music-icon');
+    const musicLabel = document.getElementById('music-label');
+    let isMusicPlaying = false;
+
+    function playBgMusic() {
+      if (!bgMusic) return;
+      bgMusic.volume = 0.45; // Tatlı, rahatsız etmeyen bir ses seviyesi
+      bgMusic.play().then(() => {
+        isMusicPlaying = true;
+        musicToggleBtn.classList.add('visible');
+        updateMusicBtnState();
+      }).catch((err) => {
+        console.log("Müzik çalma engellendi veya dosya bulunamadı (1.mp3):", err);
+      });
+    }
+
+    function updateMusicBtnState() {
+      if (isMusicPlaying) {
+        musicToggleBtn.classList.remove('muted');
+        musicIcon.textContent = '🔊';
+        musicLabel.textContent = 'Müzik Açık';
+      } else {
+        musicToggleBtn.classList.add('muted');
+        musicIcon.textContent = '🔇';
+        musicLabel.textContent = 'Müzik Kapalı';
+      }
+    }
+
+    musicToggleBtn.addEventListener('click', () => {
+      if (isMusicPlaying) {
+        bgMusic.pause();
+        isMusicPlaying = false;
+      } else {
+        bgMusic.play();
+        isMusicPlaying = true;
+      }
+      updateMusicBtnState();
+    });
+
+    /* ==============================================================
        1. ARKA PLAN PARÇACIK ANİMASYONU
     ============================================================== */
     const bgCanvas = document.getElementById('bg-particles');
@@ -880,9 +983,14 @@
       if (envelopeOpened) return;
       envelopeOpened = true;
 
+      // 1) Müzik hemen başlar (1.mp3)
+      playBgMusic();
+
+      // 2) Zarf kapağı döner
       envelopeFlap.style.transform = 'rotateX(180deg)';
       envelopeFlap.style.zIndex = '1';
 
+      // 3) Sahne 2 açılır
       setTimeout(() => {
         switchScene('scene1', 'scene2', () => {
           scene2Card.classList.add('opened');
