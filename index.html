@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sana Özel Bir Mesaj Var 🎉 | 11 Ağustos</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-pastel: #ffe4ec;
+      --bg-pastel-gradient: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 50%, #ffd6e4 100%);
+      --primary-pink: #ff4d6d;
+      --soft-pink: #ff8fa3;
+      --envelope-base: #ffb3c6;
+      --envelope-flap: #ff758f;
+      --envelope-left-right: #ff9eba;
+      --envelope-bottom: #ff859f;
+      --white: #ffffff;
+      --text-dark: #4a202b;
+      --text-muted: #8c5360;
+      --card-shadow: 0 20px 45px rgba(255, 77, 109, 0.22);
+      --font-title: 'Dancing Script', 'Caveat', cursive;
+      --font-handwriting: 'Caveat', 'Dancing Script', cursive;
+      --font-body: 'Poppins', 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-body);
+      background: var(--bg-pastel-gradient);
+      color: var(--text-dark);
+      position: relative;
+    }
+
+    /* Arka Plan Parçacık Canvası */
+    #bg-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 1s ease;
+    }
+
+    /* Ana Sahne Konteynerları */
+    .scene {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease, transform 1s ease;
+      transform: translateY(15px);
+    }
+
+    .scene.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       SAHNE 1: ZARF EKRANI
+    ========================================= */
+    #scene1 {
+      text-align: center;
+    }
+
+    .envelope-title-area {
+      margin-bottom: 30px;
+      animation: floatTitle 3s ease-in-out infinite;
+    }
+
+    .envelope-title {
+      font-family: var(--font-title);
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      color: var(--primary-pink);
+      text-shadow: 0 2px 10px rgba(255, 77, 109, 0.15);
+      line-height: 1.2;
+    }
+
+    .envelope-date-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 14px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px dashed var(--primary-pink);
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: var(--primary-pink);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Zarf Tasarımı (CSS Only) */
+    .envelope-wrapper {
+      position: relative;
+      width: clamp(290px, 85vw, 360px);
+      height: 230px;
+      margin: 0 auto 30px;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .envelope-wrapper:hover {
+      transform: scale(1.06) translateY(-6px);
+    }
+
+    .envelope-wrapper:hover .envelope-shadow {
+      transform: scale(1.1);
+      opacity: 0.45;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--envelope-base);
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(255, 77, 109, 0.25);
+      overflow: hidden;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      bottom: 5px;
+      left: 15px;
+      right: 15px;
+      height: 190px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.06);
+      z-index: 2;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      text-align: center;
+      border: 1px solid rgba(255, 77, 109, 0.15);
+    }
+
+    .envelope-letter-preview {
+      font-family: var(--font-handwriting);
+      font-size: 1.6rem;
+      color: var(--primary-pink);
+      transform: rotate(-3deg);
+    }
+
+    .envelope-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 55%;
+      height: 100%;
+      background: var(--envelope-left-right);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      z-index: 3;
+    }
+
+    .envelope-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 55%;
+      height: 100%;
+      background: var(--envelope-left-right);
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+      z-index: 3;
+    }
+
+    .envelope-bottom-flap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 70%;
+      background: var(--envelope-bottom);
+      clip-path: polygon(0 100%, 50% 25%, 100% 100%);
+      z-index: 4;
+    }
+
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 65%;
+      background: var(--envelope-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      z-index: 5;
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s 0.4s;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      background: var(--primary-pink);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(180, 20, 50, 0.4);
+      z-index: 6;
+      border: 2px solid #ff708d;
+      color: white;
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrapper:hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.15) rotate(10deg);
+    }
+
+    .envelope-shadow {
+      width: 80%;
+      height: 20px;
+      background: radial-gradient(ellipse at center, rgba(255, 77, 109, 0.3) 0%, rgba(0,0,0,0) 70%);
+      margin: -10px auto 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .click-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .pulse-heart {
+      display: inline-block;
+      color: var(--primary-pink);
+      font-size: 1.7rem;
+      animation: heartPulse 1.2s infinite;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       SAHNE 2: ZARF AÇILDI & MEKTUP KARTI
+    ========================================= */
+    #scene2 {
+      padding: 20px;
+    }
+
+    .card-modal {
+      width: clamp(300px, 92vw, 540px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      box-shadow: var(--card-shadow);
+      padding: clamp(28px, 6vw, 45px);
+      position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      transform: translateY(40px) scale(0.92);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+      overflow: hidden;
+    }
+
+    .card-modal.opened {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .card-decoration {
+      position: absolute;
+      font-size: 5rem;
+      opacity: 0.05;
+      color: var(--primary-pink);
+      pointer-events: none;
+      user-select: none;
+    }
+    .card-decoration.top-right { top: -10px; right: -10px; }
+    .card-decoration.bottom-left { bottom: -10px; left: -10px; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      padding-bottom: 15px;
+      border-bottom: 2px dashed rgba(255, 77, 109, 0.2);
+    }
+
+    .card-date-badge {
+      background: #fff0f3;
+      color: var(--primary-pink);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .typewriter-content {
+      font-size: clamp(1rem, 3.2vw, 1.18rem);
+      line-height: 1.85;
+      color: var(--text-dark);
+      min-height: 170px;
+      white-space: pre-line;
+      text-align: left;
+      font-weight: 400;
+      position: relative;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background-color: var(--primary-pink);
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: blink 0.8s infinite;
+    }
+
+    /* Otomatik geçiş bildirimi (Zarif alt bilgi) */
+    .auto-next-indicator {
+      margin-top: 25px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .auto-next-indicator.visible {
+      opacity: 1;
+    }
+
+    .dot-pulse {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--primary-pink);
+      animation: dotPulse 1s infinite alternate;
+    }
+
+    /* =========================================
+       SAHNE 3: KARANLIK EKRAN & NEON KALP
+    ========================================= */
+    #scene3 {
+      background: #090305;
+      color: white;
+      transition: background 1.2s ease, opacity 1s ease;
+    }
+
+    .neon-canvas-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 650px;
+    }
+
+    #heart-canvas {
+      width: clamp(280px, 85vw, 420px);
+      height: clamp(280px, 85vw, 420px);
+      filter: drop-shadow(0 0 25px rgba(255, 77, 109, 0.6));
+    }
+
+    .scene3-title {
+      font-family: var(--font-title);
+      font-size: clamp(2.4rem, 6.5vw, 3.8rem);
+      color: #ff4d6d;
+      text-shadow: 0 0 15px rgba(255, 77, 109, 0.8), 0 0 30px rgba(255, 77, 109, 0.4);
+      margin-top: 15px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+      text-align: center;
+    }
+
+    .scene3-title.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scene3-subtitle {
+      color: #ffccd5;
+      font-size: 1.05rem;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 1s ease 0.5s;
+      text-align: center;
+    }
+
+    .scene3-subtitle.visible {
+      opacity: 1;
+    }
+
+    .scene3-auto-note {
+      margin-top: 28px;
+      color: #ff8fa3;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity 1s ease 1s;
+    }
+
+    .scene3-auto-note.visible {
+      opacity: 0.85;
+    }
+
+    /* =========================================
+       SAHNE 4: FLÖRTÖZ FİNAL MESAJI
+    ========================================= */
+    #scene4 {
+      text-align: center;
+    }
+
+    .final-card {
+      width: clamp(310px, 92vw, 560px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(15px);
+      border-radius: 28px;
+      box-shadow: 0 25px 60px rgba(255, 77, 109, 0.25);
+      padding: clamp(28px, 6vw, 45px);
+      border: 2px solid #fff0f3;
+      position: relative;
+    }
+
+    .final-badge-top {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-pink);
+      color: white;
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      box-shadow: 0 5px 15px rgba(255, 77, 109, 0.35);
+      white-space: nowrap;
+    }
+
+    .final-title {
+      font-family: var(--font-title);
+      font-size: clamp(2.3rem, 6vw, 3.4rem);
+      color: var(--primary-pink);
+      margin-bottom: 20px;
+      margin-top: 10px;
+    }
+
+    .final-text-area {
+      font-size: clamp(0.98rem, 3.2vw, 1.15rem);
+      line-height: 1.8;
+      color: var(--text-dark);
+      min-height: 150px;
+      white-space: pre-line;
+      text-align: left;
+      background: #fff9fa;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 77, 109, 0.12);
+      margin-bottom: 25px;
+    }
+
+    .interactive-share-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .interactive-share-box.visible {
+      opacity: 1;
+    }
+
+    .ig-input-group {
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 2px solid rgba(255, 77, 109, 0.3);
+      border-radius: 50px;
+      padding: 4px 6px 4px 18px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 4px 15px rgba(255, 77, 109, 0.08);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .ig-input-group:focus-within {
+      border-color: var(--primary-pink);
+      box-shadow: 0 6px 20px rgba(255, 77, 109, 0.2);
+    }
+
+    .ig-prefix {
+      color: var(--primary-pink);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-right: 6px;
+    }
+
+    .ig-input {
+      border: none;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-dark);
+      width: 100%;
+      background: transparent;
+    }
+
+    .ig-input::placeholder {
+      color: #c98a97;
+    }
+
+    .btn-heart-share {
+      background: linear-gradient(135deg, var(--primary-pink) 0%, #ff708d 100%);
+      color: white;
+      border: none;
+      padding: 15px 32px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 380px;
+      justify-content: center;
+    }
+
+    .btn-heart-share:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(255, 77, 109, 0.55);
+    }
+
+    /* Teşekkür Kutlama Mesajı */
+    .thank-you-message {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      margin-top: 10px;
+    }
+
+    .thank-you-title {
+      font-family: var(--font-title);
+      font-size: 2.6rem;
+      color: var(--primary-pink);
+    }
+
+    .thank-you-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .floating-hearts-celeb {
+      display: flex;
+      gap: 15px;
+      font-size: 1.8rem;
+    }
+
+    .floating-hearts-celeb span {
+      display: inline-block;
+      animation: floatUpCeleb 1.5s infinite ease-in-out alternate;
+    }
+
+    .floating-hearts-celeb span:nth-child(2) { animation-delay: 0.3s; }
+    .floating-hearts-celeb span:nth-child(3) { animation-delay: 0.6s; }
+
+    /* =========================================
+       ANİMASYONLAR
+    ========================================= */
+    @keyframes floatTitle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.22); opacity: 1; text-shadow: 0 0 12px rgba(255, 77, 109, 0.6); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes dotPulse {
+      0% { transform: scale(0.8); opacity: 0.4; }
+      100% { transform: scale(1.3); opacity: 1; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes floatUpCeleb {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-12px) scale(1.2); }
+    }
+
+    @media (max-height: 680px) {
+      .scene { padding: 10px; }
+      .envelope-wrapper { height: 200px; }
+      .card-modal { padding: 22px; }
+      .typewriter-content { min-height: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Arka Plan Yüzen Kalpler ve Yıldızlar Canvası -->
+  <canvas id="bg-particles"></canvas>
+
+  <!-- =========================================
+       SAHNE 1: ZARF EKRANI
+  ========================================= -->
+  <section id="scene1" class="scene active">
+    <div class="envelope-title-area">
+      <h1 class="envelope-title">Sana Özel Bir Mesaj Var 🎉</h1>
+      <span class="envelope-date-tag">🎂 11 Ağustos Sürprizi</span>
+    </div>
+
+    <!-- Sadece CSS ile çizilen Zarf -->
+    <div class="envelope-wrapper" id="envelope-trigger" title="Açmak için tıkla">
+      <div class="envelope" id="envelope-body">
+        <div class="envelope-letter">
+          <div class="envelope-letter-preview">11 Ağustos... 💕</div>
+        </div>
+        <div class="envelope-left"></div>
+        <div class="envelope-right"></div>
+        <div class="envelope-bottom-flap"></div>
+        <div class="envelope-top-flap" id="envelope-flap"></div>
+        <div class="wax-seal">💌</div>
+      </div>
+      <div class="envelope-shadow"></div>
+    </div>
+
+    <div class="click-hint">
+      <span class="pulse-heart" id="heart-clicker">❤️</span>
+      <span>(Açmak için zarfa veya kalbe tıkla)</span>
+    </div>
+  </section>
+
+
+  <!-- =========================================
+       SAHNE 2: ZARF AÇILDI (TYPEWRITER EKRANI)
+  ========================================= -->
+  <section id="scene2" class="scene">
+    <div class="card-modal" id="scene2-card">
+      <div class="card-decoration top-right">🌸</div>
+      <div class="card-decoration bottom-left">✨</div>
+
+      <div class="card-header">
+        <span class="card-date-badge">📅 11 Ağustos Doğum Günü</span>
+        <span style="color: var(--primary-pink); font-size: 1.3rem;">🎂🎉</span>
+      </div>
+
+      <div class="typewriter-content">
+        <span id="typewriter-text-1"></span><span class="cursor" id="cursor-1"></span>
+      </div>
+
+      <!-- Otomatik Geçiş Göstergesi -->
+      <div class="auto-next-indicator" id="auto-indicator-1">
+        <span class="dot-pulse"></span>
+        <span>Sürpriz devam ediyor...</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================
+       SAHNE 3: KARANLIK EKRAN & NEON KALP ÇİZİMİ
+  ========================================= -->
+  <section id="scene3" class="scene">
+    <div class="neon-canvas-container">
+      <canvas id="heart-canvas" width="500" height="500"></canvas>
+      
+      <h2 class="scene3-title" id="scene3-title">Doğum Günün Kutlu Olsun ❤️</h2>
+      <p class="scene3-subtitle" id="scene3-subtitle">İyi ki doğdun, yeni yaşın harika geçsin... ✨</p>
+      
+      <div class="scene3-auto-note" id="scene3-auto-note">
+        ✨ Son bir soruya geçiliyor...
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================
+       SAHNE 4: FLÖRTÖZ FİNAL MESAJI (SADE & SAMİMİ)
+  ========================================= -->
+  <section id="scene4" class="scene">
+    <div class="final-card">
+      <div class="final-badge-top">11 Ağustos • Küçük Bir Soru 💌</div>
+      <h2 class="final-title">Bir Dileğim Var 🥺💕</h2>
+
+      <div class="final-text-area">
+        <span id="typewriter-text-2"></span><span class="cursor" id="cursor-2"></span>
+      </div>
+
+      <div class="interactive-share-box" id="share-box">
+        <div class="ig-input-group">
+          <span class="ig-prefix">@</span>
+          <input type="text" class="ig-input" id="ig-username-input" placeholder="instagram kullanıcı adın..." autocomplete="off">
+        </div>
+
+        <button class="btn-heart-share" id="btn-share-ig">
+          <span>Instagram'ımı Paylaşayım 💌</span>
+        </button>
+      </div>
+
+      <!-- Teşekkür Mesajı -->
+      <div class="thank-you-message" id="thank-you-box">
+        <div class="thank-you-title">Teşekkürler! 🥰</div>
+        <p class="thank-you-desc">
+          En kısa sürede ekleyeceğim 🙈<br>
+          <strong>Doğum günün tekrar kutlu olsun! 🎂✨</strong>
+        </p>
+        <div class="floating-hearts-celeb">
+          <span>💖</span>
+          <span>✨</span>
+          <span>💘</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       JAVASCRIPT MANTIK VE ANİMASYONLAR
+  ========================================= -->
+  <script>
+    /* ==============================================================
+       1. ARKA PLAN PARÇACIK ANİMASYONU
+    ============================================================== */
+    const bgCanvas = document.getElementById('bg-particles');
+    const bgCtx = bgCanvas.getContext('2d');
+    let particles = [];
+    let isDarkScene = false;
+
+    function resizeBgCanvas() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeBgCanvas);
+    resizeBgCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset(true);
+      }
+      reset(initial = false) {
+        this.x = Math.random() * bgCanvas.width;
+        this.y = initial ? Math.random() * bgCanvas.height : bgCanvas.height + 20;
+        this.size = Math.random() * 12 + 6;
+        this.speedY = Math.random() * 0.8 + 0.3;
+        this.speedX = (Math.random() - 0.5) * 0.6;
+        this.opacity = Math.random() * 0.6 + 0.2;
+        this.type = Math.random() > 0.4 ? 'heart' : 'star';
+        this.colorPink = ['#ff8fa3', '#ff4d6d', '#ffb3c6', '#ffccd5'][Math.floor(Math.random() * 4)];
+        this.colorDark = ['#ff4d6d', '#ffd166', '#ffffff'][Math.floor(Math.random() * 3)];
+        this.angle = Math.random() * 360;
+        this.spinSpeed = (Math.random() - 0.5) * 2;
+      }
+      update() {
+        this.y -= this.speedY;
+        this.x += Math.sin(this.y * 0.02) * 0.5 + this.speedX;
+        this.angle += this.spinSpeed;
+        if (this.y < -30) this.reset();
+      }
+      draw(ctx) {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.angle * Math.PI) / 180);
+        ctx.globalAlpha = isDarkScene ? this.opacity * 0.7 : this.opacity;
+
+        if (this.type === 'heart') {
+          ctx.fillStyle = isDarkScene ? this.colorDark : this.colorPink;
+          ctx.beginPath();
+          const s = this.size * 0.08;
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(-5 * s, -5 * s, -10 * s, 2 * s, 0, 8 * s);
+          ctx.bezierCurveTo(10 * s, 2 * s, 5 * s, -5 * s, 0, 0);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = isDarkScene ? '#ffd166' : '#ff758f';
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size * 0.18, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(Math.floor(window.innerWidth / 28), 45);
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+    initParticles();
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (let p of particles) {
+        p.update();
+        p.draw(bgCtx);
+      }
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    /* ==============================================================
+       2. SAHNE GEÇİŞ SİSTEMİ
+    ============================================================== */
+    function switchScene(fromId, toId, callback) {
+      const fromEl = document.getElementById(fromId);
+      const toEl = document.getElementById(toId);
+      
+      fromEl.classList.remove('active');
+      setTimeout(() => {
+        toEl.classList.add('active');
+        if (callback) callback();
+      }, 700);
+    }
+
+    /* ==============================================================
+       3. SAHNE 1 -> SAHNE 2 (ZARF AÇILIŞ ANİMASYONU)
+    ============================================================== */
+    const envelopeWrapper = document.getElementById('envelope-trigger');
+    const heartClicker = document.getElementById('heart-clicker');
+    const envelopeFlap = document.getElementById('envelope-flap');
+    const scene2Card = document.getElementById('scene2-card');
+
+    let envelopeOpened = false;
+
+    function openEnvelope() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+
+      envelopeFlap.style.transform = 'rotateX(180deg)';
+      envelopeFlap.style.zIndex = '1';
+
+      setTimeout(() => {
+        switchScene('scene1', 'scene2', () => {
+          scene2Card.classList.add('opened');
+          setTimeout(() => {
+            startTypewriter1();
+          }, 400);
+        });
+      }, 700);
+    }
+
+    envelopeWrapper.addEventListener('click', openEnvelope);
+    heartClicker.addEventListener('click', openEnvelope);
+
+    /* ==============================================================
+       4. TYPEWRITER 1 (DAHA SADE, SAMİMİ VE DOĞAL METİN)
+    ============================================================== */
+    const text1 = `Bugün 11 Ağustos... Yılın en özel günlerinden biri, çünkü bugün senin doğum günün 🎂✨\n\nÇok sık konuşamasak da, seninle Snap'teki küçük sohbetlerimiz hep hoşuma gidiyor ve günümü güzelleştiriyor.\n\nBugünü kutlamadan geçmek istemedim...`;
+
+    function typeWriter(text, elementId, cursorId, speed, onComplete) {
+      const el = document.getElementById(elementId);
+      const cursor = document.getElementById(cursorId);
+      let index = 0;
+      el.innerHTML = '';
+
+      function type() {
+        if (index < text.length) {
+          const char = text.charAt(index);
+          if (char === '\n') {
+            el.innerHTML += '<br>';
+          } else {
+            el.innerHTML += char;
+          }
+          index++;
+          setTimeout(type, speed);
+        } else {
+          if (cursor) cursor.style.display = 'none';
+          if (onComplete) onComplete();
+        }
+      }
+      type();
+    }
+
+    function startTypewriter1() {
+      typeWriter(text1, 'typewriter-text-1', 'cursor-1', 40, () => {
+        const indicator = document.getElementById('auto-indicator-1');
+        indicator.classList.add('visible');
+
+        // Yazı bittikten 2.5 saniye sonra OTOMATİK olarak 3. sahneye (Kalp animasyonuna) geç
+        setTimeout(() => {
+          isDarkScene = true;
+          switchScene('scene2', 'scene3', () => {
+            startNeonHeartAnimation();
+          });
+        }, 2600);
+      });
+    }
+
+    /* ==============================================================
+       5. SAHNE 3: NEON KALP ÇİZİMİ & OTOMATİK SAHNE 4 GEÇİŞİ
+    ============================================================== */
+    const heartCanvas = document.getElementById('heart-canvas');
+    const heartCtx = heartCanvas.getContext('2d');
+
+    function getHeartPoint(t, scale, centerX, centerY) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      return {
+        x: centerX + x * scale,
+        y: centerY + y * scale
+      };
+    }
+
+    function startNeonHeartAnimation() {
+      heartCtx.clearRect(0, 0, heartCanvas.width, heartCanvas.height);
+
+      const centerX = heartCanvas.width / 2;
+      const centerY = heartCanvas.height / 2 - 10;
+      const scale = Math.min(heartCanvas.width, heartCanvas.height) / 42;
+
+      let t = 0;
+      const totalSteps = 160;
+      const dt = (Math.PI * 2) / totalSteps;
+      let points = [];
+
+      function drawFrame() {
+        if (t <= Math.PI * 2 + 0.1) {
+          const pt = getHeartPoint(t, scale, centerX, centerY);
+          points.push(pt);
+
+          heartCtx.clearRect(0, 0, heartCanvas.width, heartCanvas.height);
+
+          heartCtx.save();
+          heartCtx.beginPath();
+          for (let i = 0; i < points.length; i++) {
+            if (i === 0) heartCtx.moveTo(points[i].x, points[i].y);
+            else heartCtx.lineTo(points[i].x, points[i].y);
+          }
+          heartCtx.strokeStyle = '#ff4d6d';
+          heartCtx.lineWidth = 8;
+          heartCtx.lineCap = 'round';
+          heartCtx.lineJoin = 'round';
+          heartCtx.shadowBlur = 25;
+          heartCtx.shadowColor = '#ff4d6d';
+          heartCtx.stroke();
+          heartCtx.restore();
+
+          heartCtx.save();
+          heartCtx.beginPath();
+          for (let i = 0; i < points.length; i++) {
+            if (i === 0) heartCtx.moveTo(points[i].x, points[i].y);
+            else heartCtx.lineTo(points[i].x, points[i].y);
+          }
+          heartCtx.strokeStyle = '#fff0f3';
+          heartCtx.lineWidth = 3;
+          heartCtx.lineCap = 'round';
+          heartCtx.lineJoin = 'round';
+          heartCtx.shadowBlur = 10;
+          heartCtx.shadowColor = '#ffffff';
+          heartCtx.stroke();
+          heartCtx.restore();
+
+          const currentPt = points[points.length - 1];
+          heartCtx.save();
+          heartCtx.beginPath();
+          heartCtx.arc(currentPt.x, currentPt.y, 6, 0, Math.PI * 2);
+          heartCtx.fillStyle = '#ffffff';
+          heartCtx.shadowBlur = 20;
+          heartCtx.shadowColor = '#ff4d6d';
+          heartCtx.fill();
+          heartCtx.restore();
+
+          t += dt;
+          requestAnimationFrame(drawFrame);
+        } else {
+          document.getElementById('scene3-title').classList.add('visible');
+          document.getElementById('scene3-subtitle').classList.add('visible');
+          document.getElementById('scene3-auto-note').classList.add('visible');
+          launchConfetti();
+
+          // Çizim ve konfeti bittikten 3.2 saniye sonra OTOMATİK olarak final sahnesine geç
+          setTimeout(() => {
+            isDarkScene = false;
+            switchScene('scene3', 'scene4', () => {
+              startTypewriter2();
+            });
+          }, 3200);
+        }
+      }
+      drawFrame();
+    }
+
+    /* ==============================================================
+       6. KONFETİ SİSTEMİ
+    ============================================================== */
+    function launchConfetti() {
+      const confParticles = [];
+      const colors = ['#ff4d6d', '#ff758f', '#ffb3c6', '#ffffff', '#ffd166', '#ff8fa3'];
+
+      for (let i = 0; i < 110; i++) {
+        confParticles.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight / 2,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.8) * 18,
+          size: Math.random() * 8 + 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10,
+          gravity: 0.35,
+          opacity: 1
+        });
+      }
+
+      function renderConf() {
+        let active = false;
+        bgCtx.save();
+        for (let p of confParticles) {
+          if (p.opacity > 0.05) {
+            active = true;
+            p.x += p.vx;
+            p.vy += p.gravity;
+            p.y += p.vy;
+            p.rotation += p.rotSpeed;
+            p.opacity -= 0.008;
+
+            bgCtx.save();
+            bgCtx.translate(p.x, p.y);
+            bgCtx.rotate((p.rotation * Math.PI) / 180);
+            bgCtx.globalAlpha = p.opacity;
+            bgCtx.fillStyle = p.color;
+            bgCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            bgCtx.restore();
+          }
+        }
+        bgCtx.restore();
+        if (active) requestAnimationFrame(renderConf);
+      }
+      renderConf();
+    }
+
+    /* ==============================================================
+       7. SAHNE 4: SADE & SICAK FİNAL MESAJI
+    ============================================================== */
+    const text2 = `Aslında seni biraz daha yakından tanımayı ve daha sık konuşabilmeyi çok isterim 😊\n\nEğer senin için de uygunsa, Instagram'da da takipleşelim mi?\nKullanıcı adını bırakırsan seni eklemek isterim 💌✨`;
+
+    function startTypewriter2() {
+      typeWriter(text2, 'typewriter-text-2', 'cursor-2', 40, () => {
+        document.getElementById('share-box').classList.add('visible');
+      });
+    }
+
+    /* ==============================================================
+       8. FİNAL İNSTAGRAM PAYLAŞIM VE TEŞEKKÜR ANİMASYONU
+    ============================================================== */
+    const btnShareIg = document.getElementById('btn-share-ig');
+    const shareBox = document.getElementById('share-box');
+    const thankYouBox = document.getElementById('thank-you-box');
+
+    btnShareIg.addEventListener('click', () => {
+      shareBox.style.display = 'none';
+      thankYouBox.style.display = 'flex';
+      launchConfetti();
+    });
+  </script>
+</body>
+</html>
